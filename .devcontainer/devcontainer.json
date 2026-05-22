@@ -1,0 +1,31 @@
+{
+  "name": "astro-hotspot",
+  "workspaceFolder": "/home/node/astro-hotspot",
+  "dockerComposeFile": ["docker-compose.yml"],
+  "features": {
+    "ghcr.io/devcontainers/features/node:2.0.0": {
+      "nodeGypDependencies": true,
+      "version": "22", // check with package.json engines.node
+      "pnpmVersion": "10", // check with package.json engines.node
+      "nvmVersion": "latest"
+    }
+  },
+  "service": "devenv",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "cd ${containerWorkspaceFolder} && sh .devcontainer/postCreate.sh",
+  "remoteUser": "node",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      },
+      "extensions": [
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "Anthropic.claude-code",
+        "sleistner.vscode-fileutils",
+        "pflannery.vscode-versionlens"
+      ]
+    }
+  }
+}

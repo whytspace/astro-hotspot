@@ -1,0 +1,62 @@
+{
+  "name": "astro-hotspot",
+  "version": "0.1.0",
+  "description": "Astro image service: hotspot cropping (x/y or '70% 34%') via Sharp's extract+resize",
+  "type": "module",
+  "license": "MIT",
+  "author": "David Hell <dev@davidhell.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whytspace/astro-hotspot.git"
+  },
+  "homepage": "https://github.com/whytspace/astro-hotspot#readme",
+  "bugs": {
+    "url": "https://github.com/whytspace/astro-hotspot/issues"
+  },
+  "keywords": [
+    "astro-integration",
+    "astro-component",
+    "astro",
+    "image",
+    "sharp",
+    "hotspot",
+    "focal-point",
+    "art-direction"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./service": {
+      "types": "./dist/service.d.ts",
+      "import": "./dist/service.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "astro": ">=5.0.0 <7.0.0",
+    "sharp": ">=0.33.0 <0.36.0"
+  },
+  "devDependencies": {
+    "astro": "6.3.7",
+    "prettier": "3.8.3",
+    "sharp": "0.34.5",
+    "typescript": "6.0.3",
+    "vitest": "4.1.7"
+  }
+}
