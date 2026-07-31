@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed `hotspot` being forwarded to the rendered `<img>`, where it showed up as `hotspot="70% 34%"` (or `hotspot="[object Object]"` for the coordinate form)
+
 ## 0.2.0 - 2026-07-31
 
 - Added Astro 7 support — `astro` peer range is now `>=5.0.0 <8.0.0`

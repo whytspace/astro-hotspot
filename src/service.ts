@@ -52,6 +52,18 @@ const parseURL: LocalImageService["parseURL"] = (url, imageConfig) => {
   return transform;
 };
 
+// The base service forwards every prop it doesn't recognise onto the element,
+// so `hotspot` has to be removed before delegating or it renders as an attribute.
+const getHTMLAttributes: LocalImageService["getHTMLAttributes"] = (
+  options,
+  imageConfig,
+) => {
+  const { hotspot: _hotspot, ...rest } = options as {
+    hotspot?: unknown;
+  } & typeof options;
+  return baseSharpService.getHTMLAttributes?.(rest, imageConfig) ?? {};
+};
+
 const transform: LocalImageService["transform"] = async (
   inputBuffer,
   transformOptions,
@@ -124,6 +136,7 @@ const hotspotImageService: LocalImageService = {
   ],
   getURL,
   parseURL,
+  getHTMLAttributes,
   transform,
 };
 

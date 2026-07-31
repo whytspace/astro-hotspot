@@ -61,3 +61,4 @@ Three source files in `src/`, each mapped to a separate package export:
 ## Known Constraints
 
 - `propertiesToHash` must list every transform property that affects the final image bytes — otherwise two transforms with different settings collide on the same output filename. Currently includes the eight Sharp defaults plus `"hotspot"`. If we add new transform options, they must be listed here too.
+- `getHTMLAttributes` must strip every custom prop before delegating. The base service spreads whatever it doesn't recognise onto the element, so an unstripped prop renders as an HTML attribute. A new transform option therefore needs handling in **both** places — here and in `propertiesToHash`.
