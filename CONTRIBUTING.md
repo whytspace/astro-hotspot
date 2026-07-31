@@ -15,7 +15,15 @@ pnpm build   # emits dist/
 3. Run `pnpm test` to run the unit tests
 4. Run `pnpm build` to verify the build
 5. Run `pnpm format` to format code with Prettier
-6. Commit with the format described below
+6. Add a `CHANGELOG.md` entry if the change is user-facing (see below)
+7. Commit with the format described below
+
+## Changelog
+
+Every user-facing change **must** get a `CHANGELOG.md` bullet under `## Unreleased`, in the same commit as the change itself. One line per change, written for consumers – describe the effect, not the implementation.
+
+- User-facing: public API, service behaviour, exported types, and the `astro` / `sharp` peer ranges
+- Not user-facing, so no entry: refactors, tests, CI, formatting, `devDependencies` bumps, lockfile churn
 
 ## Git Commits
 

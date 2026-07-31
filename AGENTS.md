@@ -16,6 +16,15 @@ This file provides guidance to AI assistants working on the project. See also [C
 
 Always use `pnpm` (not `npx`). Always run `pnpm format` after making changes.
 
+## Changelog
+
+`CHANGELOG.md` is **required** for every user-facing change — add a bullet under `## Unreleased` in the same commit as the change, never as a follow-up. Keep it terse: one line per change, no category subheadings, no link references.
+
+- User-facing means a consumer can observe it: public API, service behaviour, exported types, or the `astro` / `sharp` peer ranges
+- Not user-facing, so no entry: refactors, tests, CI, formatting, `devDependencies` bumps, lockfile churn
+- On release, `## Unreleased` stays in place and the new version heading is inserted below it
+- `CHANGELOG.md` is listed in `package.json#files`, so it ships in the tarball
+
 ## Tech Stack
 
 - **TypeScript** in strict mode, ESM-only (`"type": "module"`)
@@ -46,7 +55,7 @@ Three source files in `src/`, each mapped to a separate package export:
 
 - Bump version via `pnpm version patch|minor|major` (updates `package.json` + creates a git tag)
 - `pnpm publish` runs `prepublishOnly` (the build) automatically
-- The tarball contents are controlled by `package.json#files` (currently `["dist", "README.md"]`); `LICENSE` and `package.json` are included by npm regardless
+- The tarball contents are controlled by `package.json#files` (currently `["dist", "README.md", "CHANGELOG.md"]`); `LICENSE` and `package.json` are included by npm regardless — `CHANGELOG.md` is **not**, which is why it must stay listed
 - Verify with `pnpm publish --dry-run` before going live — it prints the exact file list that would be uploaded
 
 ## Known Constraints
