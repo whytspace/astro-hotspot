@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-07-31
+
 - Fixed `hotspot` being forwarded to the rendered `<img>`, where it showed up as `hotspot="70% 34%"` (or `hotspot="[object Object]"` for the coordinate form)
 
 ## 0.2.0 - 2026-07-31
