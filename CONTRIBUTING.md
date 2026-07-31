@@ -61,8 +61,10 @@ Tests live in `test/` and run via Vitest.
 
 ## Releases
 
-1. Update the version: `pnpm version patch|minor|major` (commits + tags)
+1. Cut the release: `scripts/release.sh patch|minor|major`
 2. Push: `git push --follow-tags`
 3. Publish: `pnpm publish`
+
+`scripts/release.sh` refuses to run outside `main` or on a dirty worktree, runs `check`, `test`, `build` and `format:check`, bumps the version, inserts the new version heading below `## Unreleased` in the changelog, then commits and tags. It never pushes or publishes.
 
 The `prepublishOnly` script runs the build before the tarball is uploaded; if `tsc` fails, the publish aborts. Use `pnpm publish --dry-run` to inspect the file list before going live.

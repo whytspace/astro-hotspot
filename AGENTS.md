@@ -53,7 +53,7 @@ Three source files in `src/`, each mapped to a separate package export:
 
 ## Publishing
 
-- Bump version via `pnpm version patch|minor|major` (updates `package.json` + creates a git tag)
+- Cut releases with `scripts/release.sh patch|minor|major` — it bumps the version, inserts the version heading below `## Unreleased`, commits and tags. It never pushes or publishes
 - `pnpm publish` runs `prepublishOnly` (the build) automatically
 - The tarball contents are controlled by `package.json#files` (currently `["dist", "README.md", "CHANGELOG.md"]`); `LICENSE` and `package.json` are included by npm regardless — `CHANGELOG.md` is **not**, which is why it must stay listed
 - Verify with `pnpm publish --dry-run` before going live — it prints the exact file list that would be uploaded
