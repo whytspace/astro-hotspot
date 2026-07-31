@@ -65,7 +65,7 @@ const transform: LocalImageService["transform"] = async (
   }
 
   const { default: sharp } = await import("sharp");
-  const img = sharp(inputBuffer, { failOnError: false, pages: -1 }).rotate();
+  const img = sharp(inputBuffer, { failOn: "none", pages: -1 }).rotate();
   const meta = await img.metadata();
   const srcW = meta.width;
   const srcH = meta.height;
