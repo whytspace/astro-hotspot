@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-09-13
+
 - Added support for Astro 7.3 — the new `logger` argument of the image-service hooks is passed through to the base Sharp service
 
 ## 0.2.1 - 2026-07-31

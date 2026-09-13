@@ -1,6 +1,6 @@
 {
   "name": "astro-hotspot",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Astro image service: hotspot cropping (x/y or '70% 34%') via Sharp's extract+resize",
   "type": "module",
   "license": "MIT",
