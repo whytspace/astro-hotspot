@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added support for Astro 7.3 — the new `logger` argument of the image-service hooks is passed through to the base Sharp service
+
 ## 0.2.1 - 2026-07-31
 
 - Fixed `hotspot` being forwarded to the rendered `<img>`, where it showed up as `hotspot="70% 34%"` (or `hotspot="[object Object]"` for the coordinate form)

@@ -31,16 +31,16 @@ export const parseHotspot = (value: unknown): HotspotCoord | undefined => {
   return undefined;
 };
 
-const getURL: LocalImageService["getURL"] = (options, imageConfig) => {
-  const url = baseSharpService.getURL(options, imageConfig);
+const getURL: LocalImageService["getURL"] = (options, imageConfig, logger) => {
+  const url = baseSharpService.getURL(options, imageConfig, logger);
   const hotspot = parseHotspot((options as { hotspot?: unknown }).hotspot);
   if (!hotspot || typeof url !== "string") return url;
   const sep = url.includes("?") ? "&" : "?";
   return `${url}${sep}hotspot=${hotspot.x},${hotspot.y}`;
 };
 
-const parseURL: LocalImageService["parseURL"] = (url, imageConfig) => {
-  const transform = baseSharpService.parseURL(url, imageConfig);
+const parseURL: LocalImageService["parseURL"] = (url, imageConfig, logger) => {
+  const transform = baseSharpService.parseURL(url, imageConfig, logger);
   if (!transform || transform instanceof Promise) return transform;
   const raw = url.searchParams.get("hotspot");
   if (raw) {
@@ -57,23 +57,30 @@ const parseURL: LocalImageService["parseURL"] = (url, imageConfig) => {
 const getHTMLAttributes: LocalImageService["getHTMLAttributes"] = (
   options,
   imageConfig,
+  logger,
 ) => {
   const { hotspot: _hotspot, ...rest } = options as {
     hotspot?: unknown;
   } & typeof options;
-  return baseSharpService.getHTMLAttributes?.(rest, imageConfig) ?? {};
+  return baseSharpService.getHTMLAttributes?.(rest, imageConfig, logger) ?? {};
 };
 
 const transform: LocalImageService["transform"] = async (
   inputBuffer,
   transformOptions,
   config,
+  logger,
 ) => {
   const hotspot = parseHotspot(
     (transformOptions as { hotspot?: unknown }).hotspot,
   );
   if (!hotspot || !transformOptions.width || !transformOptions.height) {
-    return baseSharpService.transform(inputBuffer, transformOptions, config);
+    return baseSharpService.transform(
+      inputBuffer,
+      transformOptions,
+      config,
+      logger,
+    );
   }
 
   const { default: sharp } = await import("sharp");
@@ -82,7 +89,12 @@ const transform: LocalImageService["transform"] = async (
   const srcW = meta.width;
   const srcH = meta.height;
   if (!srcW || !srcH) {
-    return baseSharpService.transform(inputBuffer, transformOptions, config);
+    return baseSharpService.transform(
+      inputBuffer,
+      transformOptions,
+      config,
+      logger,
+    );
   }
 
   const targetW = Math.round(Number(transformOptions.width));
@@ -113,7 +125,7 @@ const transform: LocalImageService["transform"] = async (
 
   // Cropped buffer is already at target AR — delegate the final resize
   // + format encode to the base service so we don't reimplement it.
-  return baseSharpService.transform(cropped, transformOptions, config);
+  return baseSharpService.transform(cropped, transformOptions, config, logger);
 };
 
 /**
